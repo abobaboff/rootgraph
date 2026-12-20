@@ -1,0 +1,7 @@
+import type { ConceptNode, DiagnosticQuestion } from '../types';
+export interface Course {id:string;slug:string;title:string;category:string;description:string;isBuiltin:boolean;createdAt:string}
+export interface Student {id:string;name:string;schoolCampus:string;availability:string[];helperReputation:number;isDemo:boolean}
+export interface Resource {id:string;ownerId:string;courseId:string;conceptIds:string[];title:string;resourceType:string;status:'available'|'requested'|'returned';borrowerId:string|null}
+export interface Swap {id:string;requesterId:string;partnerId:string;courseId:string;requesterLearnsConceptId:string;partnerLearnsConceptId:string;status:'proposed'|'verified';requesterVerified:boolean;partnerVerified:boolean;agendaChecklist:string[]}
+export interface Bundle {course:Course;concepts:ConceptNode[];questions:DiagnosticQuestion[]}
+export interface StorageAdapter {listCourses():Course[];getCourseBundle(id:string):Bundle|null;listStudents():Student[];getMasteryMapForCourse(courseId:string,studentId?:string):Record<string,number>;upsertMastery(studentId:string,conceptId:string,p:number):void;listResources(courseId?:string):Resource[];transitionResource(id:string,studentId:string,action:'borrow'|'return'):Resource;listSwaps(studentId?:string):Swap[];createSwap(input:Omit<Swap,'id'|'status'|'requesterVerified'|'partnerVerified'|'agendaChecklist'>):Swap;verifySwap(id:string,studentId:string,passed:boolean):Swap;close?():void}
