@@ -1,0 +1,3 @@
+export interface BktParams{pTransit:number;pSlip:number;pGuess:number}
+export const defaultBkt:BktParams={pTransit:.15,pSlip:.1,pGuess:.2}; export function updateMastery(p:number,correct:boolean,params=defaultBkt){const post=correct?(p*(1-params.pSlip))/(p*(1-params.pSlip)+(1-p)*params.pGuess):(p*params.pSlip)/(p*params.pSlip+(1-p)*(1-params.pGuess));return Math.min(.98,Math.max(.02,post+(1-post)*params.pTransit))}
+export function selectNextQuestion(mastery:Record<string,number>,answered:Set<string>,impact:Record<string,number>,budget=8){if(answered.size>=budget)return null;return Object.keys(mastery).filter(k=>!answered.has(k)).sort((a,b)=>(4*mastery[b]*(1-mastery[b]))*(1+.35*(impact[b]||0))-(4*mastery[a]*(1-mastery[a]))*(1+.35*(impact[a]||0)))[0]??null}
