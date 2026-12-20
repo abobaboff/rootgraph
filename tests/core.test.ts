@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {updateMastery} from '../src/lib/engine/bkt';import {sanitizeAndValidateDag,findRootGaps} from '../src/lib/engine/dag';
+test('bkt monotonic',()=>{assert.ok(updateMastery(.4,true)>.4);assert.ok(updateMastery(.4,false)<.4)});test('dag roots',()=>{const ns:any=[{id:'a',prerequisiteIds:[]},{id:'b',prerequisiteIds:['a']}];assert.equal(findRootGaps(ns,{a:.2,b:.1})[0].id,'a');});
